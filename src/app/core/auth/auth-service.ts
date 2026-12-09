@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from '../../../Environments/environment';
-import { authError, LoginResponse } from './interfaces/login-response';
+import { environment } from '../../../environments/environment';
+import { LoginResponse } from './interfaces/login-response';
 
 @Service()
 export class AuthService {

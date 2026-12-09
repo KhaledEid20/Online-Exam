@@ -1,8 +1,8 @@
 import { Route } from '@angular/router';
 import { Login } from './features/login/login';
 import { Register } from './features/register/register';
-import { Authpage } from './features/authpage/authpage';
-import { Forgotpasswoed } from './features/forgotpasswoed/forgotpasswoed';
+import { Authpage } from './features/auth-page/authpage';
+import { Forgotpasswoed } from './features/forgot-password/forgotpasswoed';
 
 export const appRoutes: Route[] = [
     {path:'' ,redirectTo:'auth/login', pathMatch:'full'},

@@ -1,7 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/auth/auth-service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse } from '@angular/common/http';
+import { catchError, EMPTY, finalize } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -13,6 +16,7 @@ export class Forgotpasswoed {
 
   private fb = inject(FormBuilder)
   private _authService = inject(AuthService)
+  private readonly _destroyRef = inject(DestroyRef);
   private router = inject(Router)
   currentStep = signal<1 | 2 | 3>(1);
 
@@ -41,20 +45,21 @@ export class Forgotpasswoed {
     this.currentStep.update(step => (step - 1) as 1 | 2 | 3);
   }
 
-  RestThePassword() {
+  ResetThePassword() {
     const payload = {
     email : this.email.value.email,
     newPassword : this.passwordForm.value.password
   } 
-    this._authService.resetPassword(payload).subscribe({
-    next:(res)=>{
-      console.log(res);
-      this.router.navigate(['/auth/login']);
-    },
-    error: (err) => {
-      console.error(err)
-      this.router.navigate(['/auth/login']);
-    }
-    });
+    this._authService.resetPassword(payload).pipe(
+      takeUntilDestroyed(this._destroyRef),
+      catchError((err: HttpErrorResponse)=>{
+        console.error(err);
+        return EMPTY;
+      }),
+      finalize(()=>{
+        this.router.navigate(['/auth/login']);
+      })
+    )
+    .subscribe();
   }
 }
