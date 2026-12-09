@@ -3,6 +3,9 @@ import { Login } from './features/login/login';
 import { Register } from './features/register/register';
 import { Authpage } from './features/auth-page/authpage';
 import { Forgotpasswoed } from './features/forgot-password/forgotpasswoed';
+import { AccountsSettings } from './features/accounts-settings/accounts-settings';
+import { Diplomas } from './features/diplomas/diplomas';
+import { Main } from './layout/main/main';
 
 export const appRoutes: Route[] = [
     {path:'' ,redirectTo:'auth/login', pathMatch:'full'},
@@ -11,4 +14,13 @@ export const appRoutes: Route[] = [
         {path: 'register' , component: Register , title:"Exam APP | Register"},
         {path: 'forgotPassword' , component: Forgotpasswoed , title:"Exam APP | forgotpassword"},
     ]},
+    {
+        path: 'main',
+        component: Main,
+        children: [
+            { path: '', redirectTo: 'diplomas', pathMatch: 'full' },
+            { path: 'diplomas', component: Diplomas, title: 'Exam APP | Diplomas' },
+            { path: 'accounts', component: AccountsSettings, title: 'Exam APP | Account Settings' },
+        ],
+    },
 ];
