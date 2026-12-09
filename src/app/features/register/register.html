@@ -59,7 +59,7 @@
 
             <button type="button"
                 class="mt-4 w-full cursor-pointer bg-main-color px-4 py-3 font-medium text-white transition-colors hover:bg-blue-700"
-                (click)="nextStep(emailForm , 2)">
+                (click)="sendTheOTP()">
                 Continue
             </button>
         </form>
@@ -92,13 +92,14 @@
             <p class="mt-5 text-center text-sm text-sec-text-color">
                 Didn’t receive the code?
                 <button type="button"
-                    class="cursor-pointer font-medium text-main-color hover:underline">
+                    class="cursor-pointer font-medium text-main-color hover:underline"
+                    (click)="ValidateOTP()">
                     Resend code
                 </button>
             </p>
             <button type="button"
                 class="mt-6 w-full cursor-pointer bg-main-color px-4 py-3 font-medium text-white transition-colors hover:bg-blue-700"
-                (click)="nextStep(otpForm , 3)">
+                (click)="ValidateOTP()">
                 Verify email
             </button>
         </form>
