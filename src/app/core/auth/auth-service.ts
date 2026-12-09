@@ -9,11 +9,21 @@ export class AuthService {
     private _context = inject(HttpClient)
 
     Login(data : any): Observable<LoginResponse> {
-        return this._context.post<LoginResponse>(`${environment.baseUrl}/auth/signin`, data);
+        return this._context.post<LoginResponse>(`${environment.baseUrl}/auth/login`, data);
+    }
+
+    EmailVerification(data : {email : string | null}):Observable<{message: string ; code:string}>{
+        return this._context.post<{message: string ; code:string}>
+        (`${environment.baseUrl}/auth/send-email-verification` , data);
+    }
+
+    validateCode(data : {email:string ; code:string}):Observable<{message : string}>{
+        return this._context.post<{message: string ; code:string}>
+        (`${environment.baseUrl}/auth/confirm-email-verification` , data);
     }
 
     CreateAccount(data :any): Observable<LoginResponse>{
-        return this._context.post<LoginResponse>(`${environment.baseUrl}/auth/signup`, data);
+        return this._context.post<LoginResponse>(`${environment.baseUrl}/auth/register`, data);
     }
 
     resetPassword(data :any): Observable<any>{

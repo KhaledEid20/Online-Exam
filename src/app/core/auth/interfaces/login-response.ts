@@ -1,19 +1,24 @@
 export interface LoginResponse {
-    message: string
-    token: string
+    status: boolean
+    code: number
+    payload: Payload
+}
+
+export interface Payload {
     user: User
+    token: string
 }
 
 export interface User {
-    _id: string
+    id: string
     username: string
-    firstName: string
-    lastName: string
     email: string
     phone: string
+    firstName: string
+    lastName: string
+    emailVerified: boolean
+    phoneVerified: boolean
     role: string
-    isVerified: boolean
-    createdAt: string
 }
 
 export interface authError{

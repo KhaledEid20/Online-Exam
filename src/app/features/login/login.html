@@ -9,11 +9,11 @@
             <div class="flex flex-col">
                 <div class="flex flex-col">
                     <mat-label
-                        class="capitalize font-medium text-lg text-main-text-color">Email</mat-label>
+                        class="capitalize font-medium text-lg text-main-text-color">Username</mat-label>
                     <mat-form-field class="example-full-width">
-                        <input matInput formControlName="email"
-                            placeholder="user123@host.com"
-                            [class]="form.get('email')?.invalid && form.get('email')?.touched ? 'border-red-500' : 'border-slate-200'">
+                        <input matInput formControlName="username"
+                            placeholder="User Name"
+                            [class]="form.get('username')?.invalid && form.get('username')?.touched ? 'border-red-500' : 'border-slate-200'">
                     </mat-form-field>
                     @if(form.get('email')?.invalid &&
                     form.get('email')?.touched){
