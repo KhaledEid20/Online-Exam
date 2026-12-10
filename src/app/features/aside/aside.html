@@ -74,9 +74,11 @@
             </svg>
         </div>
         <div class="min-w-0 leading-[1.45]">
-            <div class="truncate text-[11px] text-blue-600">Firstname</div>
+            <h2 class="truncate text-[11px] text-blue-600">{{UserInfo?
+                UserInfo.firstName : "UserName"}}</h2>
             <div
-                class="truncate text-[9px] tracking-[-0.45px] text-slate-500">user-email@example.com</div>
+                class="truncate text-[9px] tracking-[-0.45px] text-slate-500">{{UserInfo?
+                UserInfo.email : "UserEmail"}}</div>
         </div>
         <svg lucideEllipsisVertical
             class="ml-auto h-3 w-3 shrink-0 text-slate-500"

@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { OnSameUrlNavigation, RouterLink, RouterLinkActive } from '@angular/router';
 import {
   LucideCodeXml,
   LucideEllipsisVertical,
   LucideGraduationCap,
   LucideUserRound,
 } from '@lucide/angular';
+import { parseUserData } from '../../core/helper/localstorage.helper';
+import { UserData } from './interfaces/user-data';
 
 @Component({
   imports: [
@@ -19,5 +21,11 @@ import {
   selector: 'app-aside',
   templateUrl: './aside.html',
 })
-export class Aside {
+export class Aside implements OnInit {
+  public UserInfo:UserData|null=null;
+  ngOnInit(): void {
+    this.UserInfo = parseUserData();
+  }
+
+  
 }
