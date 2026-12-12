@@ -1,0 +1,87 @@
+<aside
+    class="flex min-h-screen w-full flex-col border border-blue-300 bg-blue-50 px-[26px] py-[21px] font-mono text-slate-500">
+    <header class="mb-10.5">
+        <div
+            class="flex h-8 items-center mb-4">
+            <img
+                src="/assets/FinalLogo.png"
+                alt="ELEVATE"
+                class="h-full w-auto object-contain" />
+        </div>
+        <div
+            class="mt-1 flex items-center gap-2 font-sans text-[13px] font-semibold text-blue-600">
+            <span
+                class="grid h-4 w-5 place-items-center rounded-sm bg-blue-600 text-white">
+                <svg lucideCodeXml class="h-[15px] w-[15px]"
+                    aria-hidden="true"></svg>
+            </span>
+            <span>Exam App</span>
+        </div>
+    </header>
+
+    <nav class="flex flex-col gap-[7px]" aria-label="Main navigation">
+        <button
+            routerLink="/main/diplomas"
+            routerLinkActive="border border-blue-300 bg-blue-100 text-blue-600"
+            class="flex min-h-[39px] w-full cursor-pointer items-center gap-2 border border-transparent px-[10px] text-left text-[11px] tracking-[-0.3px] text-slate-500">
+            <svg lucideGraduationCap class="h-[15px] w-[15px]"
+                aria-hidden="true"></svg>
+            <span>Diplomas</span>
+        </button>
+        <button
+            routerLink="/main/accounts"
+            routerLinkActive="border border-blue-300 bg-blue-100 text-blue-600"
+            class="flex min-h-[39px] w-full cursor-pointer items-center gap-2 border border-transparent px-[10px] text-left text-[11px] tracking-[-0.3px] text-slate-500">
+            <svg lucideUserRound class="h-[15px] w-[15px]"
+                aria-hidden="true"></svg>
+            <span>Account Settings</span>
+        </button>
+    </nav>
+
+    <footer class="mt-auto flex min-w-0 items-center gap-[7px]">
+        <div
+            class="h-[37px] w-[37px] shrink-0 overflow-hidden border border-blue-300"
+            role="img" aria-label="Profile photo">
+            <svg viewBox="0 0 48 48" class="block h-full w-full"
+                aria-hidden="true">
+                <defs>
+                    <lineargradient id="avatar-background" x1="0" y1="0" x2="1"
+                        y2="1">
+                        <stop stop-color="#d8e6e9" />
+                        <stop offset="1" stop-color="#8ba0a4" />
+                    </lineargradient>
+                    <lineargradient id="avatar-shirt" x1="0" y1="0" x2="0"
+                        y2="1">
+                        <stop stop-color="#303e4d" />
+                        <stop offset="1" stop-color="#172432" />
+                    </lineargradient>
+                </defs>
+                <rect width="48" height="48" fill="url(#avatar-background)" />
+                <path d="M5 48c1-10 8-15 19-15s18 5 19 15H5Z"
+                    fill="url(#avatar-shirt)" />
+                <path d="m19 32 5 8 5-8-2-4h-6l-2 4Z" fill="#e7b796" />
+                <path
+                    d="M15 16c0-7 4-11 10-11s10 4 10 11v7c0 7-5 11-10 11s-10-4-10-11v-7Z"
+                    fill="#efc7a8" />
+                <path
+                    d="M14 18c-2-9 3-15 11-15 8 0 12 6 11 15l-4-5c-4 0-8-2-11-5-1 3-3 5-7 6v4Z"
+                    fill="#38434a" />
+                <path d="M15 18h8v6h-8a3 3 0 0 1 0-6Zm11 0h8v6h-8v-6Z"
+                    fill="none" stroke="#39434a" stroke-width="1.6" />
+                <path d="M23 20h3" stroke="#39434a" stroke-width="1.5" />
+                <path d="M21 29c2 1 4 1 6 0" stroke="#a9685c" stroke-width="1"
+                    stroke-linecap="round" />
+            </svg>
+        </div>
+        <div class="min-w-0 leading-[1.45]">
+            <h2 class="truncate text-[11px] text-blue-600">{{UserInfo?
+                UserInfo.firstName : "UserName"}}</h2>
+            <div
+                class="truncate text-[9px] tracking-[-0.45px] text-slate-500">{{UserInfo?
+                UserInfo.email : "UserEmail"}}</div>
+        </div>
+        <svg lucideEllipsisVertical
+            class="ml-auto h-3 w-3 shrink-0 text-slate-500"
+            aria-hidden="true"></svg>
+    </footer>
+</aside>
