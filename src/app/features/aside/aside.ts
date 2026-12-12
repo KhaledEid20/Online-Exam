@@ -6,7 +6,7 @@ import {
   LucideGraduationCap,
   LucideUserRound,
 } from '@lucide/angular';
-import { parseUserData } from '../../core/helper/localstorage.helper';
+import { parseUserData } from '../../shared/helper/localstorage.helper';
 import { UserData } from './interfaces/user-data';
 
 @Component({
