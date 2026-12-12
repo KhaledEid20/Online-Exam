@@ -6,11 +6,12 @@ import { DiplomasService } from './services/diplomas-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Daum } from './interfaces/diplomas-data';
 import { catchError, defer, EMPTY, filter, finalize, Subject, switchMap, tap } from 'rxjs';
+import { ScrollObserver } from '../../shared/directives/scroll-observer';
 
 @Component({
   selector: 'app-diplomas',
   templateUrl: './diplomas.html',
-  imports: [DiplomaCard],
+  imports: [DiplomaCard , ScrollObserver],
 })
 export class Diplomas implements OnInit {
   private readonly _header = inject(PageHeaderService);
@@ -24,7 +25,7 @@ export class Diplomas implements OnInit {
   readonly items = signal<Daum[]>([])
   readonly loading = signal(false)
   readonly hasMore = signal(false)
-  readonly error = signal('')
+  readonly error = signal<string | null>(null)
 
   constructor() {
     this.request$.pipe(
@@ -37,9 +38,10 @@ export class Diplomas implements OnInit {
             this.hasMore.set(true);
           }
           this.loading.set(true);
-          this.error.set('');
+          this.error.set(null);
           return this._diplomasService.getAllDiplomas(this.pageCount + 1 , this.pageSize).pipe(
             tap((res)=>{
+              this.pageCount++;
               this.items.update((prev)=> [...prev , ...res.payload.data])
               this.hasMore.set(this.pageCount < res.payload.metadata.totalPages)
             }),
@@ -47,7 +49,12 @@ export class Diplomas implements OnInit {
               this.error.set(err.error?.message ?? 'Failed to load');
               return EMPTY;
             }),
-            finalize(()=> this.loading.set(false))
+            finalize(()=> {
+              this.loading.set(false)
+              console.log("loading" ,this.loading())
+              console.log("hasMore" ,!this.hasMore())
+              console.log("error" ,!!this.error())
+            })
           )
         })
       ),

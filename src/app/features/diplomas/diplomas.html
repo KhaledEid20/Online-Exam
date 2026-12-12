@@ -3,5 +3,8 @@
     <app-diploma-card [item]="diploma"></app-diploma-card>
     }
 
-    <div class="scroll mt-20">Scroll to load more</div>
+    <div appScrollObserver
+        [disabled]="loading() || !hasMore() || !!error()"
+        (scrolled)="loadMoreDiplomas()"
+        class="scroll mt-20"></div>
 </section>
