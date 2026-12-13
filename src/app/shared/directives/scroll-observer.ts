@@ -13,7 +13,6 @@ export class ScrollObserver {
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting && !this.disabled()) {
-            console.log("The div Detected")
             this.scrolled.emit();
           }
         },

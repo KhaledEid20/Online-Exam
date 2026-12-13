@@ -3,6 +3,7 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { DiplomasDataResponse } from '../interfaces/diplomas-data';
+import { diplomaDetailsResponse } from '../interfaces/diploma-details';
 
 @Service()
 export class DiplomasService {
@@ -27,5 +28,9 @@ export class DiplomasService {
         }
 
         return this._httpClient.get<any>(`${environment.baseUrl}/diplomas`, { params });
+    }
+
+    getDiplomaByID(id:string):Observable<diplomaDetailsResponse>{
+        return this._httpClient.get<diplomaDetailsResponse>(`${environment.baseUrl}/diplomas/${id}`)
     }
 }

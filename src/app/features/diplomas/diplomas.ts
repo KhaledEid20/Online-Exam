@@ -51,9 +51,6 @@ export class Diplomas implements OnInit {
             }),
             finalize(()=> {
               this.loading.set(false)
-              console.log("loading" ,this.loading())
-              console.log("hasMore" ,!this.hasMore())
-              console.log("error" ,!!this.error())
             })
           )
         })

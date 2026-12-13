@@ -1,8 +1,9 @@
 import { Component, input } from '@angular/core';
 import { Daum } from '../../interfaces/diplomas-data';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-diploma-card',
   styleUrl: './diploma-card.css',
   templateUrl: './diploma-card.html',
