@@ -7,6 +7,7 @@ import { AccountsSettings } from './features/accounts-settings/accounts-settings
 import { Diplomas } from './features/diplomas/diplomas';
 import { Main } from './layout/main/main';
 import { DiplomaDetails } from './features/diplomas/Components/diploma-details/diploma-details';
+import { Exam } from './features/exam/exam';
 
 export const appRoutes: Route[] = [
     {path:'' ,redirectTo:'auth/login', pathMatch:'full'},
@@ -22,7 +23,7 @@ export const appRoutes: Route[] = [
             { path: '', redirectTo: 'diplomas', pathMatch: 'full' },
             { path: 'diplomas', component: Diplomas, title: 'Exam APP | Diplomas'},
             {path: 'diploma/:id' , component:DiplomaDetails, title:'Exam App | Diploma'},
-            {path: 'exam/:id' , component:DiplomaDetails, title:'Exam App | Diploma'},
+            {path: 'exam/:id' , component:Exam, title:'Exam App | Diploma'},
             { path: 'accounts', component: AccountsSettings, title: 'Exam APP | Account Settings' },
         ],
     },
