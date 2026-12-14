@@ -1,7 +1,8 @@
 <section class="min-h-full flex flex-col p-4 gap-4">
     <div class="flex justify-between">
         <p class="text-[16px]">{{exam()?.diploma.title}} - {{exam()?.title}}</p>
-        <p class="text-[16px]">Question <span class="text-main-color">1</span>
+        <p class="text-[16px]">Question <span
+                class="text-main-color">{{Qindex()+1}}</span>
             of
             {{exam()?.questionsCount}}</p>
     </div>
@@ -9,39 +10,47 @@
     <div class="h-2.5 w-full overflow-hidden rounded-full bg-[#edf2fa]"
         role="progressbar"
         aria-label="Exam progress" aria-valuemin="0" aria-valuemax="100"
-        aria-valuenow="27">
-        <div class="h-full w-[10%] bg-main-color"></div>
+        [attr.aria-valuenow]="progress()">
+        <div class="h-full bg-main-color transition-all"
+            [class]="progress()"></div>
     </div>
 
     <form class="flex flex-col gap-5 pt-4">
         <fieldset class="flex flex-col gap-2">
-            <legend class="mb-2 text-[18px] font-semibold text-main-color">What does CSS stand for?</legend>
+            <legend
+                class="mb-2 text-[18px] font-semibold text-main-color">{{CurrentQuestion()?.text}}</legend>
 
-            <label class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
-                <input type="radio" name="answer" value="computer-style-sheets" checked class="accent-main-color">
-                <span>Computer Style Sheets</span>
+            @for(answer of CurrentQuestion()?.answers ;track answer.id){
+            <label
+                class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
+                <input type="radio" name="answer" value="computer-style-sheets"
+                    checked class="accent-main-color">
+                <span>{{answer.text}}</span>
             </label>
-            <label class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
-                <input type="radio" name="answer" value="creative-style-sheets" class="accent-main-color">
-                <span>Creative Style Sheets</span>
-            </label>
-            <label class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
-                <input type="radio" name="answer" value="cascading-style-sheets" class="accent-main-color">
-                <span>Cascading Style Sheets</span>
-            </label>
-            <label class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
-                <input type="radio" name="answer" value="colorful-style-sheets" class="accent-main-color">
-                <span>Colorful Style Sheets</span>
-            </label>
+            }
         </fieldset>
 
         <div class="mt-1 flex gap-2">
-            <button type="button" disabled class="flex flex-1 items-center justify-center gap-2 bg-[#e5e7eb] px-4 py-3 text-sm text-[#9ca3af] disabled:cursor-not-allowed">
+            <button type="button" disabled
+                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-[#e5e7eb] px-4 py-3 text-sm text-[#9ca3af] disabled:cursor-not-allowed"
+                (click)="prevQuestion()"
+                [disabled]="loading() || Qindex() == 0">
                 <span aria-hidden="true">‹</span> Previous
             </button>
-            <button type="submit" class="flex flex-1 items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm text-white">
+            @if(Qindex() == questions().length-1){
+            <button type="submit"
+                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm text-white">
+                Submit <span aria-hidden="true">›</span>
+            </button>
+            }
+            @else{
+            <button type="button"
+                (click)="nextQuestion()"
+                [disabled]="loading() || Qindex() >= questions().length - 1"
+                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm text-white">
                 Next <span aria-hidden="true">›</span>
             </button>
+            }
         </div>
     </form>
 

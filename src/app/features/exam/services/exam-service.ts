@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { QuestionsResponse } from '../interfaces/questions-response';
 import { environment } from '../../../../environments/environment';
 import { ExamDetailsResponse } from '../interfaces/exam-details';
+import { SingleQuestionResponse } from '../interfaces/single-question-response';
 
 @Service()
 export class ExamService {
@@ -15,5 +16,9 @@ export class ExamService {
 
     getExamDetails(examId : string):Observable<ExamDetailsResponse>{
         return this._httpClient.get<ExamDetailsResponse>(`${environment.baseUrl}/exams/${examId}`)
+    }
+
+    getQuestionById(QuestionId : string) : Observable<SingleQuestionResponse>{
+        return this._httpClient.get<SingleQuestionResponse>(`${environment.baseUrl}/questions/${QuestionId}`)
     }
 }
