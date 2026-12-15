@@ -7,11 +7,12 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { LucideTestTubeDiagonal } from '@lucide/angular';
 import {mapQuestionsToId} from './exam-mapper'
-import { Question } from './interfaces/questions-response';
 import { QuestionDetails } from './interfaces/single-question-response';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { validate } from '@angular/forms/signals';
 
 @Component({
-  imports: [],
+  imports: [ReactiveFormsModule],
   selector: 'app-exam',
   styleUrl: './exam.css',
   templateUrl: './exam.html',
@@ -28,6 +29,14 @@ private readonly widthClasses = [
   private readonly _destroyRef = inject(DestroyRef)
   private readonly _route = inject(ActivatedRoute);
 
+  private readonly _formBuilder = inject(FormBuilder);
+  readonly QuestionForm = this._formBuilder.group({
+    QuestionId: this._formBuilder.control<string | null>(null, Validators.required),
+    AnswerId: this._formBuilder.control<string | null>(null, Validators.required),
+  });
+  // in this map we will save the answers
+  AnswersMap = new Map<string , string>();
+
   readonly loading = signal<boolean>(false)
 
   readonly ExamError = signal<string|null>(null)
@@ -35,6 +44,9 @@ private readonly widthClasses = [
   readonly Qindex = signal(0)
   readonly CurrentQ$ = new Subject<void>()
   readonly CurrentQuestion = signal<QuestionDetails | null>(null)
+
+  readonly ExamStartedDate = signal<Date | null>(null);
+
   readonly progress = computed(()=>{
     const percentage = Math.floor(((this.Qindex()+1)/this.questions().length)*10)
     return this.widthClasses[percentage]
@@ -43,6 +55,7 @@ private readonly widthClasses = [
   readonly exam = signal<ExamDetails | null>(null)
   readonly questions = signal<string[]>([])
 
+  
 
   constructor() {
     this.CurrentQ$.pipe(
@@ -50,7 +63,14 @@ private readonly widthClasses = [
           this.loading.set(true)
           return this._examService.getQuestionById(this.questions()[this.Qindex()]).pipe(
               tap((res)=>{
-                this.CurrentQuestion.set(res.payload.question)
+                const data = res.payload.question;
+                this.CurrentQuestion.set(data)
+
+                this.QuestionForm.reset(
+                  {QuestionId: data.id , AnswerId: this.AnswersMap.get(data.id)?? null},
+                  {emitEvent : false}
+                )
+                
               }),
               catchError((err:any)=>{
                 this.QuestionsError.set(err.error?.message ?? 'Failed to load');
@@ -65,6 +85,15 @@ private readonly widthClasses = [
       }),
       takeUntilDestroyed(this._destroyRef)
     ).subscribe();
+
+    // creating the answer object
+    this.QuestionForm.valueChanges.pipe(
+      takeUntilDestroyed(this._destroyRef)
+    ).subscribe(({QuestionId , AnswerId})=>{
+        if(QuestionId && AnswerId){
+          this.AnswersMap.set(QuestionId , AnswerId);
+        }
+      })
   }
 
   getExamInfo(examId : string){
@@ -74,7 +103,10 @@ private readonly widthClasses = [
         this.ExamError.set(err.error?.message ?? 'Failed to load');
         return EMPTY;
       }),
-      finalize(()=> this.loading.set(false)),
+      finalize(()=> {
+        this.loading.set(false)
+        this.ExamStartedDate.set(new Date())
+      }),
       takeUntilDestroyed(this._destroyRef)
     )
     .subscribe({
@@ -114,6 +146,27 @@ private readonly widthClasses = [
   prevQuestion(){
     this.Qindex.update((i)=>i-1);
     this.CurrentQ$.next();
+  }
+
+  submit(){
+    const AnswerList = Array.from(this.AnswersMap , ([questionId , answerId]) => ({questionId , answerId}));
+    const body = {
+      examId : this.exam()?.id,
+      answers: AnswerList,
+      startedAt : this.ExamStartedDate()?.toISOString()
+    }
+
+    this._examService.examSubmission(body).pipe(
+        catchError((err:any)=>{
+        this.QuestionsError.set(err.error?.message ?? 'Failed to load');
+        return EMPTY;
+      }),
+      takeUntilDestroyed(this._destroyRef)
+    ).subscribe({
+      next : (res) =>{
+        console.log(res);
+      }
+    })
   }
     // --------Hooks----------
     ngOnInit(): void {

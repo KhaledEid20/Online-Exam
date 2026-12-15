@@ -15,23 +15,24 @@
             [class]="progress()"></div>
     </div>
 
-    <form class="flex flex-col gap-5 pt-4">
+    <form class="flex flex-col gap-5 pt-4" [formGroup]="QuestionForm"
+        (ngSubmit)="submit()">
         <fieldset class="flex flex-col gap-2">
             <legend
                 class="mb-2 text-[18px] font-semibold text-main-color">{{CurrentQuestion()?.text}}</legend>
-
             @for(answer of CurrentQuestion()?.answers ;track answer.id){
             <label
                 class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
-                <input type="radio" name="answer" value="computer-style-sheets"
-                    checked class="accent-main-color">
+                <input type="radio" name="AnswerId" [value]="answer.id"
+                    formControlName="AnswerId"
+                    class="accent-main-color">
                 <span>{{answer.text}}</span>
             </label>
             }
         </fieldset>
 
         <div class="mt-1 flex gap-2">
-            <button type="button" disabled
+            <button type="button"
                 class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-[#e5e7eb] px-4 py-3 text-sm text-[#9ca3af] disabled:cursor-not-allowed"
                 (click)="prevQuestion()"
                 [disabled]="loading() || Qindex() == 0">
