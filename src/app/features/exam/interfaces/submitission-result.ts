@@ -39,6 +39,12 @@ export interface Analytic {
     correctAnswer: CorrectAnswer
 }
 
-export interface SelectedAnswer {}
+export interface SelectedAnswer {
+    id : string
+    text : string
+}
 
-export interface CorrectAnswer {}
+export interface CorrectAnswer {
+    id : string
+    text : string
+}

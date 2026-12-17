@@ -4,15 +4,14 @@ import { ExamService } from './services/exam-service';
 import { catchError, defer, EMPTY, finalize, Subject, switchMap, tap } from 'rxjs';
 import { ExamDetails } from './interfaces/exam-details';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterOutlet , Router} from '@angular/router';
 import { LucideTestTubeDiagonal } from '@lucide/angular';
 import {mapQuestionsToId} from './exam-mapper'
 import { QuestionDetails } from './interfaces/single-question-response';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { validate } from '@angular/forms/signals';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterOutlet],
   selector: 'app-exam',
   styleUrl: './exam.css',
   templateUrl: './exam.html',
@@ -28,6 +27,7 @@ private readonly widthClasses = [
   private readonly _examService = inject(ExamService);
   private readonly _destroyRef = inject(DestroyRef)
   private readonly _route = inject(ActivatedRoute);
+  private readonly _router = inject(Router);
 
   private readonly _formBuilder = inject(FormBuilder);
   readonly QuestionForm = this._formBuilder.group({
@@ -39,6 +39,7 @@ private readonly widthClasses = [
 
   readonly loading = signal<boolean>(false)
 
+  readonly ExamCompleted = signal<boolean>(false)
   readonly ExamError = signal<string|null>(null)
   readonly QuestionsError = signal<string|null>(null)
   readonly Qindex = signal(0)
@@ -165,6 +166,11 @@ private readonly widthClasses = [
     ).subscribe({
       next : (res) =>{
         console.log(res);
+        this._router.navigate(['review'] , {
+          relativeTo:this._route,
+          state: {submission : res}
+        });
+        this.ExamCompleted.set(true);
       }
     })
   }
