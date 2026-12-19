@@ -1,0 +1,16 @@
+@if (item(); as diploma) {
+<a class="relative block h-72 w-full cursor-pointer overflow-hidden sm:h-96 xl:h-112"
+    [routerLink]="['/main/diploma', diploma.id]">
+    <img
+        class="h-full w-full object-cover"
+        [src]="diploma.image"
+        [alt]="diploma.title" />
+
+    <div
+        class="absolute bottom-5 left-1/2 w-[90%] -translate-x-1/2 bg-main-color/75 px-2 py-2">
+        <h1 class="text-lg font-semibold text-white sm:text-xl">{{ diploma.title }}</h1>
+        <p class="text-sm font-normal text-white">{{ diploma.description
+            }}</p>
+    </div>
+</a>
+}

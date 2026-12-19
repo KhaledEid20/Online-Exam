@@ -1,0 +1,66 @@
+<p class="text-xl font-semibold text-main-color sm:text-2xl">Results:</p>
+@if(submission){
+<section class="min-w-0">
+    <div class="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
+        <div
+            class="flex min-h-72 min-w-0 items-center justify-center bg-blue-50 p-4 sm:p-6 lg:col-span-1">
+            <div class="aspect-square w-full max-w-64">
+                <canvas baseChart type="doughnut"
+                    [data]="chartData"
+                    [options]="chartOptions"></canvas>
+            </div>
+        </div>
+        <div class="flex min-w-0 flex-col gap-4 lg:col-span-2">
+            @for(question of submission.payload.analytics; track
+            question.questionId){
+            @if(!question.isCorrect){
+            <div class="flex min-w-0 flex-col gap-2">
+                <p
+                    class="wrap-break-word text-base font-semibold text-main-color sm:text-xl">{{question.questionText}}</p>
+                <div
+                    class="flex min-w-0 items-start gap-2.5 bg-red-50 p-3 sm:p-4">
+                    <input type="radio"
+                        [name]="'question-' + question.questionId"
+                        [value]="question.questionId"
+                        checked
+                        disabled
+                        class="size-4.5 shrink-0 cursor-not-allowed appearance-none rounded-full
+                            border-2 border-red-600 bg-white
+                            checked:bg-red-600 checked:shadow-[inset_0_0_0_3px_white]">
+                    <label
+                        class="min-w-0 wrap-break-word text-sm sm:text-base">{{question.selectedAnswer.text}}</label>
+                </div>
+                <div
+                    class="flex min-w-0 items-start gap-2.5 bg-emerald-50 p-3 sm:p-4">
+                    <input type="radio" name="AnswerId"
+                        [value]="question.questionId"
+                        disabled
+                        class="size-4.5 shrink-0 cursor-not-allowed appearance-none rounded-full
+                            border-2 border-emerald-600 bg-white
+                            checked:bg-emerald-600 checked:shadow-[inset_0_0_0_3px_white]">
+                    <label
+                        class="min-w-0 wrap-break-word text-sm sm:text-base">{{question.correctAnswer.text}}</label>
+                </div>
+            </div>
+            }
+            }
+        </div>
+    </div>
+    <div class="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+        <button type="button" (click)="restart()"
+            class="flex cursor-pointer items-center justify-center gap-2 bg-[#e5e7eb] px-4 py-3 text-sm text-[#1f2937] hover:bg-[#d1d5db]">
+            <svg lucideRotateCcw class="size-4"></svg>
+            Restart
+        </button>
+
+        <button type="button" (click)="explore()"
+            class="flex cursor-pointer items-center justify-center gap-2 bg-[#155dfc] px-4 py-3 text-sm text-white hover:bg-[#1447e6]">
+            <svg lucideFolderSearch class="size-4"></svg>
+            Explore
+        </button>
+    </div>
+</section>
+} @else {
+<p class="mt-4 text-slate-600">Result data is unavailable. Submit the exam to
+    view its results.</p>
+}

@@ -1,0 +1,10 @@
+<section class="min-h-full p-3 sm:p-4 grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+    @for (diploma of items(); track diploma) {
+    <app-diploma-card [item]="diploma"></app-diploma-card>
+    }
+
+    <div appScrollObserver
+        [disabled]="loading() || !hasMore() || !!error()"
+        (scrolled)="loadMoreDiplomas()"
+        class="scroll mt-20"></div>
+</section>

@@ -1,0 +1,50 @@
+<div class="fixed inset-0 flex h-dvh overflow-hidden bg-white">
+  @if (isAsideOpen()) {
+    <button
+      type="button"
+      class="fixed inset-0 z-40 bg-slate-950/40 md:hidden"
+      aria-label="Close navigation"
+      (click)="closeAside()"></button>
+  }
+
+  <app-aside
+    class="fixed inset-y-0 left-0 z-50 block w-72 shrink-0 transition-transform duration-200 md:relative md:z-auto md:w-60 md:translate-x-0"
+    [class.-translate-x-full]="!isAsideOpen()"
+    [class.translate-x-0]="isAsideOpen()"
+    (close)="closeAside()"></app-aside>
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    <header
+      class="h-10 shrink-0 border-b border-slate-200 px-3 py-2 font-mono text-xs font-medium text-slate-500 sm:text-sm">
+      {{_header.title()}}
+    </header>
+    <main
+      class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden [&>router-outlet+*]:block [&>router-outlet+*]:min-h-0 [&>router-outlet+*]:min-w-0 [&>router-outlet+*]:flex-1 [&>router-outlet+*]:overflow-y-auto">
+      <div
+        class="header flex w-full shrink-0 items-center gap-2 p-2 text-white sm:gap-4 sm:p-4">
+        <button
+          type="button"
+          class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-main-color text-xl font-medium text-main-color sm:h-12 sm:w-12 sm:text-2xl md:hidden"
+          aria-label="Open navigation"
+          (click)="toggleAside()">
+          ☰
+        </button>
+        <button
+          type="button"
+          class="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-main-color text-xl font-medium text-main-color sm:h-12 sm:w-12 sm:text-2xl md:flex"
+          aria-label="Back"
+          onclick="history.back()">
+          ‹
+        </button>
+        <!-- Component Wrapper -->
+        <div class="flex min-w-0 w-full items-center gap-2 bg-main-color p-3 sm:gap-4 sm:p-4">
+          <ng-container
+            *ngComponentOutlet="_header.icon()"
+            class="block h-6 w-6 shrink-0 sm:h-8 sm:w-8"></ng-container>
+          <h1 class="text-xl font-semibold sm:text-2xl lg:text-3xl">{{ _header.title() }}</h1>
+        </div>
+      </div>
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
