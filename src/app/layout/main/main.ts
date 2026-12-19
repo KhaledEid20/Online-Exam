@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { NgComponentOutlet } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { Aside } from '../../features/aside/aside';
@@ -11,4 +11,13 @@ import { PageHeaderService } from './Services/page-header-service';
 })
 export class Main {
   readonly _header = inject(PageHeaderService);
+  readonly isAsideOpen = signal(false);
+
+  toggleAside(): void {
+    this.isAsideOpen.update((isOpen) => !isOpen);
+  }
+
+  closeAside(): void {
+    this.isAsideOpen.set(false);
+  }
 }

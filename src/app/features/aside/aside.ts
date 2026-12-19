@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, output } from '@angular/core';
 import { OnSameUrlNavigation, RouterLink, RouterLinkActive } from '@angular/router';
 import {
   LucideCodeXml,
@@ -22,6 +22,7 @@ import { UserData } from './interfaces/user-data';
   templateUrl: './aside.html',
 })
 export class Aside implements OnInit {
+  readonly close = output<void>();
   public UserInfo:UserData|null=null;
   ngOnInit(): void {
     this.UserInfo = parseUserData();

@@ -1,8 +1,8 @@
 <section class="min-h-full flex flex-col p-4 gap-4">
-    <div class="flex justify-between">
-        <p class="text-[16px]">{{exam()?.diploma.title}} - {{exam()?.title}}</p>
-        <p class="text-[16px]">Question <span
-                class="text-main-color">{{Qindex()+1}}</span>
+    <div class="flex flex-col gap-1 sm:flex-row sm:justify-between">
+        <p class="text-sm font-medium sm:text-base">{{exam()?.diploma.title}} - {{exam()?.title}}</p>
+        <p class="shrink-0 text-sm font-medium sm:text-base">Question <span
+                class="font-semibold text-main-color">{{Qindex()+1}}</span>
             of
             {{exam()?.questionsCount}}</p>
     </div>
@@ -23,10 +23,10 @@
         (ngSubmit)="submit()">
         <fieldset class="flex flex-col gap-2">
             <legend
-                class="mb-2 text-[18px] font-semibold text-main-color">{{CurrentQuestion()?.text}}</legend>
+                class="mb-2 text-base font-semibold text-main-color sm:text-lg">{{CurrentQuestion()?.text}}</legend>
             @for(answer of CurrentQuestion()?.answers ;track answer.id){
             <label
-                class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm">
+                class="flex cursor-pointer items-center gap-2 rounded-sm bg-[#f7f8fa] px-3 py-3 text-sm sm:text-base">
                 <input type="radio" name="AnswerId" [value]="answer.id"
                     formControlName="AnswerId"
                     class="accent-main-color">
@@ -37,14 +37,14 @@
 
         <div class="mt-1 flex gap-2">
             <button type="button"
-                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-[#e5e7eb] px-4 py-3 text-sm text-[#9ca3af] disabled:cursor-not-allowed"
+                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-[#e5e7eb] px-4 py-3 text-sm font-medium text-[#9ca3af] disabled:cursor-not-allowed sm:text-base"
                 (click)="prevQuestion()"
                 [disabled]="loading() || Qindex() == 0">
                 <span aria-hidden="true">‹</span> Previous
             </button>
             @if(Qindex() == questions().length-1){
             <button type="submit"
-                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm text-white">
+                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm font-semibold text-white sm:text-base">
                 Submit <span aria-hidden="true">›</span>
             </button>
             }
@@ -52,7 +52,7 @@
             <button type="button"
                 (click)="nextQuestion()"
                 [disabled]="loading() || Qindex() >= questions().length - 1"
-                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm text-white">
+                class="flex flex-1 cursor-pointer items-center justify-center gap-2 bg-main-color px-4 py-3 text-sm font-semibold text-white sm:text-base">
                 Next <span aria-hidden="true">›</span>
             </button>
             }
