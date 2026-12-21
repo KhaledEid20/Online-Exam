@@ -9,6 +9,8 @@ import { Main } from './layout/main/main';
 import { DiplomaDetails } from './features/diplomas/Components/diploma-details/diploma-details';
 import { Exam } from './features/exam/exam';
 import { ExamResult } from './features/exam/components/exam-result/exam-result';
+import { ProfileSettings } from './features/profile-settings/profile-settings';
+import { ChangePassword } from './features/change-password/change-password';
 
 export const appRoutes: Route[] = [
     {path:'' ,redirectTo:'main/diplomas', pathMatch:'full'},
@@ -27,7 +29,11 @@ export const appRoutes: Route[] = [
             {path: 'exam/:id' , component:Exam, title:'Exam App | Diploma' , children:[
                 {path : 'review' , component:ExamResult , title:'Exam App | Exam results'}
             ]},
-            { path: 'accounts', component: AccountsSettings, title: 'Exam APP | Account Settings' },
+            { path: 'accounts', component: AccountsSettings, title: 'Exam APP | Account Settings' , children:[
+                {path:'' , redirectTo: 'profile' , pathMatch:'full'},
+                {path:'profile' , component:ProfileSettings , title:'Exam App | Change Account Profile'},
+                {path:'changePassword' , component:ChangePassword , title:'Exam App | Change Account Profile'}
+            ] },
         ],
     },
 ];
