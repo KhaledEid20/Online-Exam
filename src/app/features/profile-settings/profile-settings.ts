@@ -7,4 +7,5 @@ import { Component } from '@angular/core';
   templateUrl: './profile-settings.html',
 })
 export class ProfileSettings {
+  
 }
