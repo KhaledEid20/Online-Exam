@@ -1,4 +1,7 @@
-<mat-form-field class="example-full-width">
+<mat-form-field class="w-full" appearance="outline">
     <input matInput [type]="inputType()"
-        formControlName="data" [id]="inputId()">
+        [formControl]="data" [id]="inputId()"
+        [disabled]="isDisabled()"
+        [readonly]="readonly()"
+        (blur)="markAsTouched()" [value]="data.value">
 </mat-form-field>

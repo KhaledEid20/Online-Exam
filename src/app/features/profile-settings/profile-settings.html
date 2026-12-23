@@ -1,14 +1,82 @@
 <section class="p-6">
-    <form action>
+    <form action [formGroup]="ProfileData">
+
         <div
-            class="grid grid-cols-1 grid-rows-7 gap-4 lg:grid-cols-2 lg:grid-rows-5">
-            <div>1</div>
-            <div>2</div>
-            <div class="bg-amber-400 lg:col-span-2">3</div>
-            <div class="bg-amber-600 lg:col-span-2">4</div>
-            <div class="bg-cyan-600 lg:col-span-2">5</div>
-            <div>6</div>
-            <div>7</div>
+            class="grid grid-cols-1 grid-rows-4 gap-4 lg:grid-cols-2 lg:grid-rows-4">
+            <div class="flex flex-col gap-1.5">
+                <label for="firstName">First name</label>
+                <app-input-field inputType="text"
+                    formControlName="firstName"
+                    inputId="firstName" />
+            </div>
+            <div class="flex flex-col gap-1.5">
+                <label for="lastName">Last name</label>
+                <app-input-field inputType="text"
+                    formControlName="lastName"
+                    inputId="lastName" />
+            </div>
+            <div class="flex flex-col gap-1.5 lg:col-span-2">
+                <label for="Username">Username</label>
+                <app-input-field inputType="text"
+                    formControlName="username"
+                    inputId="Username" />
+            </div>
+            <div class="flex flex-col gap-1.5 lg:col-span-2">
+                <label for="email">Email</label>
+                <app-input-field inputType="email"
+                    formControlName="email"
+                    [readOnly]="true"
+                    inputId="email" />
+            </div>
+            <div class="flex flex-col gap-1.5 lg:col-span-2">
+                <label for="phone">Phone</label>
+                <div class="flex w-full items-start gap-2">
+                    <mat-form-field class="w-20 min-w-0 shrink-0 sm:w-24"
+                        appearance="outline">
+                        <mat-select
+                            aria-label="Country calling code"
+                            formControlName="country">
+                            <mat-select-trigger class="flex items-center">
+                                <img
+                                    [src]="getFlag(selected().iso)"
+                                    [alt]="selected().name"
+                                    class="mr-1.5 inline h-3.5 w-5 object-cover" />
+                                <span class="text-xs">{{ selected().dial
+                                    }}</span>
+                            </mat-select-trigger>
+                            @for (country of countries; track country.iso) {
+                            <mat-option [value]="country.iso">
+                                <div class="flex items-center gap-2">
+                                    <img
+                                        [src]="getFlag(country.iso)"
+                                        [alt]="country.name"
+                                        class="h-3.5 w-5 object-cover" />
+                                    <span>{{ country.name }}</span>
+                                </div>
+                            </mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    <app-input-field
+                        class="min-w-0 flex-1"
+                        inputType="tel"
+                        inputId="phone"
+                        formControlName="phone" />
+                </div>
+            </div>
+        </div>
+        <div class="flex w-full flex-col gap-2 lg:flex-row">
+            <button
+                type="button"
+                class="w-full cursor-pointer bg-red-50 px-4 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-100 lg:flex-1">
+                Delete My Account
+            </button>
+
+            <button
+                type="submit"
+                class="w-full cursor-pointer bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-700 lg:flex-1">
+                Save Changes
+            </button>
         </div>
     </form>
 </section>
