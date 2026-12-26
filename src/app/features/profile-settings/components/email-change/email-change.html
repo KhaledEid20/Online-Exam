@@ -1,0 +1,147 @@
+<div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/30 p-4 backdrop-blur-sm"
+    role="presentation"
+    (click)="closeOnBackdrop($event)"
+    (keydown.escape)="closed.emit()">
+    <section
+        class="w-full max-w-md bg-white lg:w-144.75 shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="email-change-title"
+        tabindex="-1">
+        <div class="p-9">
+            <div class="flex justify-end w-100 pr-4.5 pb-4 ">
+                <button
+                    type="button"
+                    class="cursor-pointer rounded-md text-2xl leading-none text-slate-500"
+                    aria-label="Close email change dialog"
+                    (click)="closed.emit()">
+                    &times;
+                </button>
+            </div>
+            <div class="mb-8 flex items-center" role="progressbar"
+                [attr.aria-label]="'Step ' + currentStep() + ' of 2'"
+                aria-valuemin="1" aria-valuemax="2"
+                [attr.aria-valuenow]="currentStep()">
+                @for (s of [1, 2]; track s) {
+                <div class="flex items-center" [class.flex-1]="!$last">
+                    <span
+                        [class]="s <= currentStep() ? 'border-main-color bg-main-color' : 'border-[#C7D2FE] bg-white'"
+                        class="h-3 w-3 shrink-0 rotate-45 border-2"
+                        [attr.aria-current]="s === currentStep() ? 'step' : null"
+                        [attr.aria-label]="'Step ' + s"></span>
+                    @if (!$last) {
+                    <span
+                        [class]="s < currentStep() ? 'border-solid border-main-color' : 'border-dashed border-[#C7D2FE]'"
+                        class="mx-2 flex-1 border-t-2"
+                        aria-hidden="true"></span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 id="email-change-title"
+                        class="text-3xl font-bold text-gray-800 capitalize">
+                        Change email
+                    </h2>
+                    @if(this.currentStep()==1){
+                    <p class="mt-2 text-2xl font-bold text-main-color">
+                        Enter your new email
+                    </p>
+                    }
+                    @else{
+                    <p class="mt-2 text-2xl font-bold text-main-color">
+                        Enter your new email
+                    </p>
+                    <p class="font-normal text-[16px] text-gray-500">Please
+                        enter the 6-digits code we have sent to:</p>
+                    <p
+                        class="text-gray-800 text-[16px]">{{emailForm.controls.email.value}}.
+                        <span class="text-blue-600 underline cursor-pointer"
+                            (click)="currentStep.set(1)">Edit</span></p>
+                    }
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-2">
+                @if(currentStep() == 1){
+
+                <form [formGroup]="emailForm">
+                    <label for="email"
+                        class="text-sm font-medium text-slate-700 text-[16px]">
+                        Email
+                    </label>
+                    <app-input-field inputType="email"
+                        formControlName="email"
+                        inputId="email" />
+                    @if (emailForm.get('email')?.invalid &&
+                    emailForm.get('email')?.touched) {
+                    @if (emailForm.get('email')?.hasError('required')) {
+                    <p class="-mt-4 mb-2 text-sm text-red-600">Your email is
+                        required.</p>
+                    } @else if (emailForm.get('email')?.hasError('pattern')) {
+                    <p class="-mt-4 mb-2 text-sm text-red-600">Enter a valid
+                        email
+                        address.</p>
+                    } @else if (emailForm.get('email')?.hasError('server')) {
+                    <p class="-mt-4 mb-2 text-sm text-red-600">Unable to send
+                        the verification code. Please try again.</p>
+                    }
+                    }
+                </form>
+                }
+                @else{
+                <form [formGroup]="otpForm" class="flex flex-col">
+                    <ng-otp-input formControlName="otp"
+                        [config]="{ length: 6, inputStyles: { width: '40px', height: '40px' } }"></ng-otp-input>
+                    @if (otpForm.get('otp')?.invalid &&
+                    otpForm.get('otp')?.touched) {
+                    @if (otpForm.get('otp')?.hasError('required')) {
+                    <p class="mt-2 text-sm text-red-600">The verification code
+                        is required.</p>
+                    } @else if (otpForm.get('otp')?.hasError('pattern')) {
+                    <p class="mt-2 text-sm text-red-600">Enter the 6-digit
+                        verification code.</p>
+                    } @else if (otpForm.get('otp')?.hasError('invalidCode')) {
+                    <p class="mt-2 text-sm text-red-600">The verification code
+                        is invalid.</p>
+                    }
+                    }
+                    <p class="mt-5 text-center text-sm text-sec-text-color">
+                        Didn’t receive the code?
+                        <button type="button"
+                            class="cursor-pointer font-medium text-main-color hover:underline"
+                            (click)="resendCode()">
+                            Resend code
+                        </button>
+                    </p>
+                </form>
+                }
+            </div>
+        </div>
+
+        @if (currentStep() === 1) {
+        <div
+            class="flex justify-end bg-gray-50 border-t border-t-gray-200 p-6">
+            <button
+                type="button"
+                (click)="nextStep()"
+                class="w-full text-center cursor-pointer bg-main-color px-6 py-3 text-base font-semibold text-white">
+                Next >
+            </button>
+        </div>
+        }
+        @else {
+        <div
+            class="flex justify-end bg-gray-50 border-t border-t-gray-200 p-6">
+            <button
+                type="button"
+                (click)="nextStep()"
+                class="w-full text-center cursor-pointer bg-main-color px-6 py-3 text-base font-semibold text-white">
+                Verify Code
+            </button>
+        </div>
+        }
+    </section>
+</div>
